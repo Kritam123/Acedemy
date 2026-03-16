@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Primary: #CE2222 Red ── */
+  --color-primary: #CE2222;
+  --color-primary-dark: #A51C1C;
+  --color-primary-light: #E04040;
+  /* ── Secondary: Warm Gold ── */
+  --color-secondary: #D4A853;
+  --color-secondary-foreground: #3B0909;
+  /* ── Alternate Sections ── */
+  --color-dark-section: #EDE9E3;
+  --color-dark-section-lighter: #E5E1DA;
+  /* ── Light Sections ── */
+  --color-light-bg: #FAFAF9;
+  --color-light-bg-alt: #F4F2EF;
+  /* ── Text ── */
+  --color-text-dark: #3B0909;
+  --color-text-muted: #6E5050;
+  --color-text-light: #E0DDE8;
+  /* ── Borders & Glass ── */
+  --color-card-border: #E5E2DC;
+  --color-glass-bg: rgba(255, 255, 255, 0.06);
+  --color-glass-border: rgba(255, 255, 255, 0.12);
+  /* ── shadcn Variables ── */
+  --color-background: #FAFAF9;
+  --color-foreground: #3B0909;
+  --color-border: #E5E2DC;
+  --color-muted: #F0EDE8;
+  --color-muted-foreground: #6E5050;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #FDF5E6;
+  --color-accent-foreground: #A51C1C;
+  --color-destructive: #E04040;
+  --color-destructive-foreground: #ffffff;
+  --color-input: #E5E2DC;
+  --color-ring: #CE2222;
+  --color-spektr-cyan-50: #E0DDE8;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-dark);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #CE2222, #E04040, #D4A853);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hide scrollbar for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom animated background pattern */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
