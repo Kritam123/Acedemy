@@ -13,12 +13,6 @@ export async function GET(
     }
     const parsed = {
       ...mentor,
-      expertise: JSON.parse(mentor.expertise),
-      skills: JSON.parse(mentor.skills),
-      experience: JSON.parse(mentor.experience),
-      achievements: JSON.parse(mentor.achievements),
-      testimonials: JSON.parse(mentor.testimonials),
-      courseSlugs: JSON.parse(mentor.courseSlugs),
     };
     return NextResponse.json(parsed);
   } catch (error) {
