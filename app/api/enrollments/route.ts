@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 export async function GET() {
   try {
     const enrollments = await prisma.enrollment.findMany({
+      include: { course: { select: { title: true, slug: true } } },
       orderBy: { createdAt: 'desc' },
     });
     return NextResponse.json(enrollments);

@@ -5,7 +5,22 @@ import { Search, UserPlus, BookOpen, Clock, Loader2, Edit2, Trash2, Mail, Monito
 import { useToast } from "@/components/ui/toast";
 import EditModal, { ModalSelect } from "@/components/ui/edit-modal";
 
-interface Enrollment { id: string; course: { slug: string }; firstName: string; lastName: string; email: string; phone: string; mode: string; location: string; status: string; createdAt: string; }
+interface Enrollment { 
+  id: string; 
+  course: { slug: string; title: string }; 
+  firstName: string; 
+  lastName: string; 
+  email: string; 
+  phone: string; 
+  mode: string; 
+  location: string; 
+  status: string; 
+  createdAt: string;
+  studentImage?: string;
+  paymentScreenshot?: string;
+  motivation?: string;
+  currentRole?: string;
+}
 
 export default function AdminEnrollmentsPage() {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
@@ -52,7 +67,7 @@ export default function AdminEnrollmentsPage() {
     finally { setSaving(false); }
   }
 
-  const filtered = enrollments.filter(e => `${e.firstName} ${e.lastName}`.toLowerCase().includes(search.toLowerCase()) || e.email.toLowerCase().includes(search.toLowerCase()) || e.course?.slug?.toLowerCase().includes(search.toLowerCase()));
+  const filtered = enrollments.filter(e => `${e.firstName} ${e.lastName}`.toLowerCase().includes(search.toLowerCase()) || e.email.toLowerCase().includes(search.toLowerCase()) || e.course?.title?.toLowerCase().includes(search.toLowerCase()) || e.course?.slug?.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div className="space-y-6">
@@ -82,7 +97,7 @@ export default function AdminEnrollmentsPage() {
                 {filtered.map((en) => (
                   <tr key={en.id} className="hover:bg-light-bg/30 transition-colors group">
                     <td className="px-6 py-4"><div><p className="text-sm font-bold">{en.firstName} {en.lastName}</p><div className="flex items-center gap-2 text-[10px] text-text-muted mt-1"><Mail className="w-3 h-3" /> {en.email}</div></div></td>
-                    <td className="px-6 py-4 whitespace-nowrap"><div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primary/5 flex items-center justify-center text-primary"><BookOpen className="w-4 h-4" /></div><p className="text-xs font-semibold">{en.course?.slug?.replace(/-/g, ' ')}</p></div></td>
+                    <td className="px-6 py-4 whitespace-nowrap"><div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primary/5 flex items-center justify-center text-primary"><BookOpen className="w-4 h-4" /></div><p className="text-xs font-semibold">{en.course?.title || en.course?.slug?.replace(/-/g, ' ')}</p></div></td>
                     <td className="px-6 py-4"><span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${en.mode === 'online' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{en.mode === 'online' ? <Monitor className="w-3 h-3" /> : <Building className="w-3 h-3" />}{en.mode}</span></td>
                     <td className="px-6 py-4"><span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${en.status === 'PENDING' ? 'bg-yellow-100 text-yellow-700' : en.status === 'APPROVED' ? 'bg-green-100 text-green-700' : en.status === 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'}`}><Clock className="w-3 h-3" />{en.status}</span></td>
                     <td className="px-6 py-4 text-right whitespace-nowrap"><div className="flex items-center justify-end gap-2">
@@ -97,13 +112,64 @@ export default function AdminEnrollmentsPage() {
         )}
       </div>
 
-      <EditModal isOpen={!!editItem} onClose={() => setEditItem(null)} title={`Update Status — ${editItem?.firstName} ${editItem?.lastName}`} onSave={saveEdit} saving={saving}>
-        <div className="bg-light-bg rounded-2xl p-4 border border-card-border/50 mb-2">
-          <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-1">Student</p>
-          <p className="text-sm font-bold">{editItem?.firstName} {editItem?.lastName}</p>
-          <p className="text-xs text-text-muted mt-1">{editItem?.email}</p>
+      <EditModal isOpen={!!editItem} onClose={() => setEditItem(null)} title={`Enrollment Details — ${editItem?.firstName} ${editItem?.lastName}`} onSave={saveEdit} saving={saving}>
+        <div className="space-y-6 max-h-[70vh] overflow-y-auto pr-2 custom-scrollbar">
+          <div className="bg-light-bg rounded-2xl p-5 border border-card-border/50">
+            <div className="flex items-start gap-4 mb-6">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-white shadow-xl flex-shrink-0 bg-white">
+                {editItem?.studentImage ? (
+                  <img src={editItem.studentImage} alt="Student" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-primary/20 bg-primary/5">
+                    <UserPlus className="w-8 h-8" />
+                  </div>
+                )}
+              </div>
+              <div className="py-1">
+                <h4 className="text-lg font-bold text-text-dark leading-tight">{editItem?.firstName} {editItem?.lastName}</h4>
+                <p className="text-sm text-text-muted mt-0.5">{editItem?.email}</p>
+                <p className="text-xs font-bold text-primary mt-1 uppercase tracking-widest">{editItem?.phone || 'Phone Not Provided'}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-card-border/30">
+              <div>
+                <p className="text-[10px] font-black text-text-muted uppercase tracking-widest mb-1">Qualification</p>
+                <p className="text-xs font-bold text-text-dark">{editItem?.currentRole || 'Not Provided'}</p>
+              </div>
+              <div>
+                <p className="text-[10px] font-black text-text-muted uppercase tracking-widest mb-1">Permanent Location</p>
+                <p className="text-xs font-bold text-text-dark">{editItem?.location || 'Not Provided'}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Statement of Purpose</p>
+            <div className="bg-white p-4 rounded-2xl border border-card-border italic text-sm text-text-dark leading-relaxed">
+              {editItem?.motivation ? `"${editItem.motivation}"` : 'No statement of purpose provided.'}
+            </div>
+          </div>
+
+          {editItem?.paymentScreenshot && (
+            <div className="space-y-2">
+              <p className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Payment Proof (Screenshot)</p>
+              <div className="rounded-2xl overflow-hidden border border-card-border shadow-sm bg-white p-2">
+                <img 
+                  src={editItem.paymentScreenshot} 
+                  alt="Payment Screenshot" 
+                  className="w-full max-h-80 object-contain rounded-xl hover:scale-[1.02] transition-transform cursor-zoom-in"
+                  onClick={() => window.open(editItem.paymentScreenshot, '_blank')}
+                />
+                <p className="text-center text-[10px] text-text-muted mt-3 font-bold uppercase tracking-widest">Click photo to view full resolution</p>
+              </div>
+            </div>
+          )}
+
+          <div className="pt-2">
+            <ModalSelect label="Update Status" value={editStatus} onChange={setEditStatus} options={[{ value: "PENDING", label: "⏳ Pending" }, { value: "APPROVED", label: "✅ Approved" }, { value: "REJECTED", label: "❌ Rejected" }, { value: "COMPLETED", label: "🎓 Completed" }]} />
+          </div>
         </div>
-        <ModalSelect label="Status" value={editStatus} onChange={setEditStatus} options={[{ value: "PENDING", label: "⏳ Pending" }, { value: "APPROVED", label: "✅ Approved" }, { value: "REJECTED", label: "❌ Rejected" }, { value: "COMPLETED", label: "🎓 Completed" }]} />
       </EditModal>
     </div>
   );
