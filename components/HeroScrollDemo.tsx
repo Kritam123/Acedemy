@@ -9,12 +9,23 @@ export function HeroScrollDemo() {
       <ContainerScroll
         titleComponent={
           <>
-            <h1 className="text-4xl font-semibold text-text-dark">
-              Transform your career with <br />
-              <span className="text-4xl md:text-[6rem] font-bold mt-1 leading-none gradient-text">
-                Hands-On Learning
-              </span>
-            </h1>
+            <div className="flex flex-col items-center gap-4 max-w-3xl mx-auto">
+              <h1 className="text-4xl md:text-5xl font-semibold text-text-dark text-center leading-tight">
+                Transform Your Career With <br />
+                <span className="text-4xl md:text-[6rem] font-bold mt-1 leading-none gradient-text">
+                  Hands-On Learning
+                </span>
+              </h1>
+              <p className="text-lg md:text-xl font-medium text-text-dark text-center leading-relaxed">
+                We believe the best way to learn tech is by building real
+                projects, solving real problems, and working like professionals
+                from day one.
+              </p>
+              <p className="text-base md:text-lg text-text-muted text-center leading-relaxed max-w-2xl">
+                Our programs are designed to help beginners gain practical
+                experience, industry knowledge, and job-ready skills.
+              </p>
+            </div>
           </>
         }
       >

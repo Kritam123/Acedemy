@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Linkedin } from "lucide-react";
 import Image from "next/image";
 
 const quickLinks = [
@@ -22,10 +22,8 @@ const courseLinks = [
 ];
 
 const socialLinks = [
-  { href: "https://facebook.com", label: "Facebook", icon: "FB" },
-  { href: "https://instagram.com", label: "Instagram", icon: "IG" },
-  { href: "https://linkedin.com", label: "LinkedIn", icon: "LI" },
-  { href: "https://youtube.com", label: "YouTube", icon: "YT" },
+  { href: "https://www.facebook.com/rato.guras.technology/", label: "Facebook", Icon: Facebook },
+  { href: "https://www.linkedin.com/company/rato-guras/", label: "LinkedIn", Icon: Linkedin },
 ];
 
 export default function Footer() {
@@ -66,10 +64,10 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-primary/5 hover:bg-primary/20 hover:text-primary border border-card-border flex items-center justify-center text-xs font-bold text-text-muted transition-all hover:-translate-y-0.5"
+                  className="w-10 h-10 rounded-xl bg-primary/5 hover:bg-primary text-text-muted hover:text-white border border-card-border flex items-center justify-center transition-all hover:-translate-y-0.5"
                   aria-label={social.label}
                 >
-                  {social.icon}
+                  <social.Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>

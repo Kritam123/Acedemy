@@ -18,7 +18,8 @@ import {
   Info,
   QrCode,
   Image as ImageIcon,
-  X
+  X,
+  Download,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -47,7 +48,9 @@ export default function EnrollPage() {
 
   // Payment Proof State
   const [paymentScreenshot, setPaymentScreenshot] = useState<File | null>(null);
-  const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
+  const [screenshotPreview, setScreenshotPreview] = useState<string | null>(
+    null,
+  );
 
   useEffect(() => {
     if (slug) loadCourse();
@@ -66,9 +69,13 @@ export default function EnrollPage() {
     }
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -92,7 +99,7 @@ export default function EnrollPage() {
     }
 
     setSubmitting(true);
-    
+
     // Split full name
     const names = formData.fullName.trim().split(" ");
     const firstName = names[0] || "";
@@ -120,12 +127,12 @@ export default function EnrollPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      
+
       if (!res.ok) {
         const errorData = await res.json();
         throw new Error(errorData.error || "Enrollment failed");
       }
-      
+
       setSuccess(true);
     } catch (err: any) {
       alert(err.message || "Enrollment failed. Please try again.");
@@ -134,25 +141,33 @@ export default function EnrollPage() {
     }
   };
 
-  if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-light-bg">
-      <Loader2 className="w-12 h-12 animate-spin text-primary" />
-    </div>
-  );
+  if (loading)
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-12 h-12 animate-spin text-primary" />
+      </div>
+    );
 
   if (!course) return <div>Course not found</div>;
 
   return (
-    <main className="min-h-screen bg-[#FDFCFB] pt-24 pb-20">
+    <main className="min-h-screen bg-white pt-24 pb-20">
       <div className="max-w-5xl mx-auto px-4">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
-          <Link href={`/courses/${slug}`} className="p-2 hover:bg-white rounded-xl border border-transparent hover:border-card-border transition-all">
+          <Link
+            href={`/courses/${slug}`}
+            className="p-2 hover:bg-white rounded-xl border border-transparent hover:border-card-border transition-all"
+          >
             <ArrowLeft className="w-5 h-5 text-text-muted" />
           </Link>
           <div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-primary mb-1 block">Course Enrollment</span>
-            <h1 className="text-3xl font-black font-[var(--font-heading)] text-text-dark">{course.title}</h1>
+            <span className="text-[10px] font-black uppercase tracking-widest text-primary mb-1 block">
+              Course Enrollment
+            </span>
+            <h1 className="text-3xl font-black font-[var(--font-heading)] text-text-dark">
+              {course.title}
+            </h1>
           </div>
         </div>
 
@@ -164,12 +179,16 @@ export default function EnrollPage() {
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                   <User className="w-5 h-5" />
                 </div>
-                <h2 className="text-xl font-bold text-text-dark">Student Information</h2>
+                <h2 className="text-xl font-bold text-text-dark">
+                  Student Information
+                </h2>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Full Name</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Full Name
+                  </label>
                   <div className="relative">
                     <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                     <input
@@ -184,7 +203,9 @@ export default function EnrollPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Email Address</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Email Address
+                  </label>
                   <div className="relative">
                     <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                     <input
@@ -200,7 +221,9 @@ export default function EnrollPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Phone Number</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Phone Number
+                  </label>
                   <div className="relative">
                     <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                     <input
@@ -214,9 +237,10 @@ export default function EnrollPage() {
                   </div>
                 </div>
 
-
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Gender</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Gender
+                  </label>
                   <select
                     name="gender"
                     required
@@ -232,7 +256,9 @@ export default function EnrollPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Preferred Mode</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Preferred Mode
+                  </label>
                   <select
                     name="preferredMode"
                     required
@@ -246,7 +272,9 @@ export default function EnrollPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Educational Qualification</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Educational Qualification
+                  </label>
                   <div className="relative">
                     <GraduationCap className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                     <input
@@ -261,7 +289,9 @@ export default function EnrollPage() {
                 </div>
 
                 <div className="md:col-span-2 space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Permanent Address</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Permanent Address
+                  </label>
                   <div className="relative">
                     <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                     <input
@@ -276,7 +306,9 @@ export default function EnrollPage() {
                 </div>
 
                 <div className="md:col-span-2 space-y-2">
-                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">Statement of Purpose</label>
+                  <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1">
+                    Statement of Purpose
+                  </label>
                   <div className="relative">
                     <FileText className="absolute left-4 top-4 w-4 h-4 text-text-muted" />
                     <textarea
@@ -294,44 +326,75 @@ export default function EnrollPage() {
             </div>
 
             {/* Section 2: Payment Section */}
-            <div className="bg-white rounded-3xl border border-card-border p-8 shadow-xl shadow-primary/5 relative">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-600">
+            <div className="bg-white rounded-3xl border border-card-border p-8 shadow-xl shadow-primary/5 relative overflow-hidden">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                   <QrCode className="w-5 h-5" />
                 </div>
-                <h2 className="text-xl font-bold text-text-dark">Payment Details</h2>
+                <h2 className="text-2xl font-black text-text-dark font-[var(--font-heading)]">
+                  Payment Verification
+                </h2>
               </div>
 
               <div className="grid md:grid-cols-2 gap-10">
                 <div className="space-y-4">
-                  <div className="p-4 bg-light-bg rounded-2xl border border-card-border">
-                    <div className="flex items-start gap-3 mb-4">
-                      <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                      <p className="text-xs text-text-muted leading-relaxed uppercase tracking-wide font-bold">
-                        Scan the QR code below using your mobile banking or eSewa app to pay the course fee.
+                  <div className="p-6 rounded-2xl border border-card-border bg-light-bg/30">
+                    <div className="flex items-start gap-3 mb-6">
+                      <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white flex-shrink-0 mt-0.5 shadow-md">
+                        <Info className="w-3.5 h-3.5" />
+                      </div>
+                      <p className="text-[10px] text-text-muted leading-relaxed uppercase tracking-widest font-black">
+                        Scan with Mobile Banking or eSewa to pay Admission Fee
                       </p>
                     </div>
-                    <div className="relative aspect-square w-full max-w-[240px] mx-auto rounded-xl overflow-hidden shadow-lg border-4 border-white">
-                      <Image
-                        src="/images/qr-payment.jpeg"
-                        alt="Payment QR Code"
-                        fill
-                        className="object-cover"
-                      />
+
+                    <div className="bg-white p-4 rounded-3xl shadow-xl border border-card-border relative group/qr">
+                      <div className="relative aspect-square w-full max-w-[240px] mx-auto overflow-hidden">
+                        <Image
+                          src="/images/IMG-20260316-WA0003~2.jpg"
+                          alt="Payment QR Code"
+                          fill
+                          className="object-contain"
+                          priority
+                        />
+                      </div>
+                      
+                      {/* Download Overlay */}
+                      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover/qr:opacity-100 transition-all flex items-center justify-center rounded-3xl">
+                        <a 
+                          href="/images/IMG-20260316-WA0003~2.jpg" 
+                          download="RG-Academy-Payment-QR.jpg"
+                          className="bg-white text-primary p-3 rounded-2xl shadow-2xl hover:scale-110 active:scale-95 transition-all flex flex-col items-center gap-2"
+                        >
+                          <Download className="w-6 h-6" />
+                          <span className="text-[10px] font-black uppercase tracking-widest">Download QR</span>
+                        </a>
+                      </div>
                     </div>
-                    <div className="mt-4 text-center">
-                      <p className="text-sm font-black text-text-dark">{course.price}</p>
-                      <p className="text-[10px] text-text-muted uppercase font-bold">Course Admission Fee</p>
+
+                    <div className="mt-6 text-center">
+                      <div className="inline-block px-4 py-1.5 rounded-full bg-primary/5 border border-primary/10 mb-2">
+                        <p className="text-xl font-black text-primary tracking-tight">
+                          {course.price}
+                        </p>
+                      </div>
+                      <p className="text-[10px] text-text-muted uppercase font-black tracking-widest">
+                        Total Course Admission Fee
+                      </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold text-text-dark uppercase tracking-wider ml-1 text-center block sm:text-left">Upload Payment Screenshot</label>
+                <div className="flex flex-col justify-between">
+                  <div className="space-y-4">
+                    <label className="text-[10px] font-black text-text-dark uppercase tracking-widest ml-1">
+                      Upload Payment Screenshot
+                    </label>
                     <div
-                      className={`relative border-2 border-dashed rounded-2xl p-6 transition-all cursor-pointer group flex flex-col items-center justify-center text-center ${screenshotPreview ? 'border-primary/50 bg-primary/5' : 'border-card-border hover:border-primary/50 hover:bg-primary/5'}`}
-                      onClick={() => document.getElementById('screenshot-upload')?.click()}
+                      className={`relative border-2 border-dashed rounded-3xl p-8 transition-all cursor-pointer group flex flex-col items-center justify-center text-center ${screenshotPreview ? "border-primary bg-primary/5 shadow-inner" : "border-card-border hover:border-primary hover:bg-primary/5"}`}
+                      onClick={() =>
+                        document.getElementById("screenshot-upload")?.click()
+                      }
                     >
                       <input
                         id="screenshot-upload"
@@ -342,8 +405,8 @@ export default function EnrollPage() {
                       />
 
                       {screenshotPreview ? (
-                        <div className="w-full space-y-4 py-2">
-                          <div className="relative w-32 h-32 mx-auto rounded-xl overflow-hidden border-2 border-white shadow-md">
+                        <div className="w-full space-y-4">
+                          <div className="relative w-40 h-40 mx-auto rounded-2xl overflow-hidden border-4 border-white shadow-2xl ring-1 ring-card-border">
                             <Image
                               src={screenshotPreview}
                               alt="Preview"
@@ -352,30 +415,51 @@ export default function EnrollPage() {
                             />
                             <button
                               type="button"
-                              onClick={(e) => { e.stopPropagation(); setScreenshotPreview(null); setPaymentScreenshot(null); }}
-                              className="absolute top-1 right-1 bg-red-500 text-white p-1 rounded-full shadow-lg"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setScreenshotPreview(null);
+                                setPaymentScreenshot(null);
+                              }}
+                              className="absolute top-2 right-2 bg-primary text-white p-1.5 rounded-full shadow-lg hover:bg-primary-dark transition-colors border-2 border-white"
                             >
-                              <X className="w-3 h-3" />
+                              <X className="w-3.5 h-3.5" />
                             </button>
                           </div>
-                          <p className="text-xs font-bold text-primary italic">Screenshot selected!</p>
+                          <div className="inline-flex items-center gap-2 text-green-600 font-black text-[10px] uppercase tracking-widest bg-green-50 px-3 py-1 rounded-full border border-green-100">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Photo Attached Successfully
+                          </div>
                         </div>
                       ) : (
-                        <>
-                          <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-3 group-hover:scale-110 transition-transform">
-                            <ImageIcon className="w-6 h-6" />
+                        <div className="py-2">
+                          <div className="w-16 h-16 rounded-3xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all shadow-lg shadow-primary/5">
+                            <ImageIcon className="w-8 h-8" />
                           </div>
-                          <p className="text-sm font-bold text-text-dark mb-1">Click to upload screenshot</p>
-                          <p className="text-[10px] text-text-muted uppercase font-bold tracking-tight">PNG, JPG up to 5MB</p>
-                        </>
+                          <p className="text-sm font-black text-text-dark mb-1">
+                            Choose Payment Screenshot
+                          </p>
+                          <p className="text-[10px] text-text-muted uppercase font-black tracking-widest opacity-60">
+                            PNG, JPG • MAX 5MB
+                          </p>
+                        </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-xl p-4">
-                    <p className="text-[10px] text-yellow-800 font-bold leading-relaxed uppercase">
-                      Warning: Your enrollment will only be processed after our team verifies the payment. Fraudulent screenshots will lead to permanent blacklisting.
-                    </p>
+                  <div className="mt-8 bg-black/5 rounded-2xl p-5 border-l-4 border-primary">
+                    <div className="flex gap-3">
+                      <div className="shrink-0 w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                        <Info className="w-3 h-3" />
+                      </div>
+                      <p className="text-[10px] text-text-muted font-bold leading-relaxed uppercase tracking-wide">
+                        <span className="text-primary font-black">
+                          Warning:
+                        </span>{" "}
+                        Enrollment processes only after verification. Fraudulent
+                        screenshots result in permanent blacklisting from RG
+                        Academy.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -385,7 +469,9 @@ export default function EnrollPage() {
               disabled={submitting}
               className="w-full bg-primary hover:bg-primary-dark text-white font-black py-5 rounded-3xl transition-all hover:shadow-2xl hover:shadow-primary/30 flex items-center justify-center gap-2 group disabled:opacity-50 active:scale-[0.98] text-lg lg:text-xl"
             >
-              {submitting ? <Loader2 className="w-6 h-6 animate-spin" /> : (
+              {submitting ? (
+                <Loader2 className="w-6 h-6 animate-spin" />
+              ) : (
                 <>
                   Confirm & Complete Enrollment
                   <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
@@ -402,44 +488,24 @@ export default function EnrollPage() {
                 Review Details
               </h3>
 
-              <div className="space-y-6 mb-8">
+              <div className="space-y-6">
                 <div className="flex justify-between items-center pb-4 border-b border-card-border/50">
                   <span className="text-text-muted text-sm">Course Fee</span>
-                  <span className="text-text-dark font-black text-xl">{course.price}</span>
+                  <span className="text-text-dark font-black text-xl">
+                    {course.price}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center pb-4 border-b border-card-border/50">
                   <span className="text-text-muted text-sm">Course Level</span>
-                  <span className="text-text-dark font-bold">{course.level}</span>
+                  <span className="text-text-dark font-bold">
+                    {course.level}
+                  </span>
                 </div>
-                <div className="flex justify-between items-center pb-4 border-b border-card-border/50">
+                <div className="flex justify-between items-center">
                   <span className="text-text-muted text-sm">Duration</span>
-                  <span className="text-text-dark font-bold">{course.duration}</span>
-                </div>
-              </div>
-
-              <div className="space-y-4 bg-light-bg rounded-2xl p-6 border border-card-border mb-8">
-                <p className="text-xs text-text-muted uppercase font-black tracking-widest mb-4">You will receive:</p>
-                {[
-                  "Official Course Certification",
-                  "Premium Study Materials",
-                  "Dedicated Mentor Support",
-                  "Access to Private Discord",
-                  "Job Placement Assistance"
-                ].map(item => (
-                  <div key={item} className="flex items-start gap-2 text-sm text-text-muted font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 mt-1 flex-shrink-0" />
-                    {item}
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-4 pt-4 border-t border-card-border/50">
-                <div className="relative w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary font-bold shadow-lg overflow-hidden border border-card-border">
-                  <Image src={course.instructorImage} alt={course.instructor} fill className="object-cover" />
-                </div>
-                <div>
-                  <p className="text-[10px] text-text-muted font-bold uppercase tracking-wider">Lead Instructor</p>
-                  <p className="text-sm font-bold text-text-dark">{course.instructor}</p>
+                  <span className="text-text-dark font-bold">
+                    {course.duration}
+                  </span>
                 </div>
               </div>
             </div>
@@ -465,9 +531,13 @@ export default function EnrollPage() {
               <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-green-500/20">
                 <CheckCircle2 className="w-12 h-12 text-green-600" />
               </div>
-              <h2 className="text-4xl font-black font-[var(--font-heading)] mb-4 text-text-dark">Application Received!</h2>
+              <h2 className="text-4xl font-black font-[var(--font-heading)] mb-4 text-text-dark">
+                Application Received!
+              </h2>
               <p className="text-text-muted mb-10 leading-relaxed text-lg lg:text-xl">
-                Success! Your application for <strong>{course.title}</strong> has been submitted. Our team will verify your payment and contact you at your email and phone number within 24 hours.
+                Success! Your application for <strong>{course.title}</strong>{" "}
+                has been submitted. Our team will verify your payment and
+                contact you at your email and phone number within 24 hours.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <Link
